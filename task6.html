@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+ <style>
+#Div1{
+position: relative;
+width: 100%;
+background-color: rgb(135, 148, 148);
+height: 30px;
+}
+#Div2{
+position: absolute;
+background-color: red;
+height: 30px;
+}
+    </style>
+</head>
+<!-- Q6: Dynamic Progress Bar
+* Ask user for a percentage (0–100).
+* Render a progress bar in DOM reflecting that percentage. -->
+<body>
+    <div id="Div1">
+        <div id="Div2"></div>
+    </div>
+    <input id="percentage" type="number" placeholder="Enter your percentage">
+    <button onclick="showBtn()">show</button>
+    <script>
+function showBtn(){
+    let percentage =document.getElementById('percentage').value;
+    document.getElementById('Div2').style.width = percentage +"%";
+}
+    </script>
+
+</body>
+</html>

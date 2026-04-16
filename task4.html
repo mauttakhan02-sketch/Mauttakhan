@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- ## 🟡 Q4: Student Grade System
+
+* Ask the user to enter marks for multiple students.
+* Assign grades:
+
+  * 90+ → A
+  * 75–89 → B
+  * below 75 → C
+* Display name + grade in DOM. -->
+    <form onsubmit="addBtn(event)">
+        <input  id="obtainMark" type="number" placeholder="Enter your obtain marks">
+        <input  id="totalMark" type="number" placeholder="Enter your total marks">
+        <button type="submit">Result</button>
+    </form>
+    <div id="result"></div>
+   <script>
+   function addBtn(event){
+    event.preventDefault(); 
+     let obtainMark = document.getElementById('obtainMark').value;
+    let totalMark = document.getElementById('totalMark').value;
+    let percentage = (obtainMark/totalMark)*100;
+    let result = document.getElementById('result');
+    if(percentage >= 90){
+        result.innerHTML="Your grade is :A";
+    }
+    else if(percentage >= 75){
+         result.innerHTML="Your grade is :B";
+    }
+    else{
+         result.innerHTML="Your grade is :C";
+    }
+   }
+   </script>
+</body>
+</html>

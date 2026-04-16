@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <p id="quote-display">your Quote is here:</p>
+<button onclick="showQuote()">show Quote</button>
+
+<script>
+    const quotes = [
+        "A rose by any other name would smell as sweet.",
+        "All that glitters is not gold.",
+        "Ask, and it shall be given you; seek, and you shall find.",
+        "Elementary, my dear Watson.",
+        "Frankly, my dear, I don't give a damn."
+    ];
+
+    function showQuote() {
+        const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+        document.getElementById("quote-display").textContent = randomQuote;
+    }
+</script>
+    </script>
+</body>
+</html>

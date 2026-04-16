@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .Box{
+            height: 150px;
+            width: 150px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<!-- ## 🟢 Q2: Color Box Generator
+
+* Ask the user how many boxes to create.
+* Generate that many <div> boxes.
+* Each box should have a *random background color*. -->
+<body>
+    <input id="userInput" type="number" placeholder="Enter your number">
+    <button  onclick="addBtn()">Show Boxes</button>
+    <div id="Boxes"></div>
+    <script>
+     let array=["red","orange","blue","green","purple"];
+     let Boxes= document.getElementById('Boxes');
+     function addBtn(){
+ let userInput = document.getElementById('userInput').value ;
+ for(let i=0 ; i < userInput ; i++ ){
+let randomColor = array[Math.floor(Math.random() * array.length)];
+Boxes.innerHTML += `<div class="Box" style="background:${randomColor}"></div>`;
+ }
+     }
+    </script>
+</body>
+</html>

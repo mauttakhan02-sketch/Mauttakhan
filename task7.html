@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- Q7: Username Generator
+* Ask for full name.
+* Generate username like:
+  ali.khan123
+* Render in DOM. -->
+
+
+<!-- take the first name and last name from the user 
+ramdomly take first and last name
+concatnate the name using  .
+then add 3 ramdom number b/w 0-1000 at last of name
+show the newname of screen -->
+<form onsubmit="submitBtn(event)">
+    <input id="firstName" placeholder="Enter your firstName" type="text">
+    <input id="lastName" placeholder="Enter your lastName" type="text">
+    <button type="submit">
+       
+        submit
+    </button>
+     <p id="show"></p>
+</form>
+<script>
+    function submitBtn(event){
+         event.preventDefault();
+let firstName = document.getElementById('firstName').value;
+let lastName = document.getElementById('lastName').value;
+ let randomnumber = Math.floor(Math.random()*1000);
+let fullName = firstName +"." +lastName + randomnumber;
+let show =document.getElementById('show');
+show.innerHTML=fullName;
+
+    }
+ 
+   
+   
+</script>
+</body>
+</html>

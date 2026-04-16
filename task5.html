@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  <!-- Q5: Toggle Visibility System
+* Create a button: “Show/Hide Details”
+* Render a paragraph initially hidden.
+* Clicking the button should toggle visibility. -->
+    <button id="btn" onclick="showBtn()">Show</button>
+<p id="para" style="display: none;">Now you can see me</p>
+
+<script>
+  function showBtn() {
+    let para = document.getElementById('para');
+    let btn = document.getElementById('btn');
+
+    para.style.display = "block"; 
+    btn.style.display = "none";  
+  }
+</script>
+</body>
+</html>

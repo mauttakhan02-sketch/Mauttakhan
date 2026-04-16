@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+ <textarea id="box" rows="5" cols="40" oninput="count()"></textarea>
+<br>
+<p id="result"></p>
+
+<script>
+  function count() {
+    let text = document.getElementById("box").value;
+    let chars = text.length;
+
+    let trimWord = text.trim();
+    let words = 0;
+    if (trimWord !== "") {
+      let wordArray = trimWord.split(" ");
+      words = wordArray.length;
+    }
+
+    document.getElementById("result").innerHTML = "Characters: " + chars + " | Words: " + words;
+
+    console.log(chars);
+  }
+</script>
+
+    
+</body>
+</html>

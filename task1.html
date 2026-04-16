@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Validation</title>
+    <style>
+        .error { color: red; font-size: 13px; }
+        input { display: block; margin: 8px 0; padding: 6px; }
+    </style>
+</head>
+<body>
+
+    <form onsubmit="valid(event)">
+        <input id="name" type="text" placeholder="Your Name">
+        <span class="error" id="nameError"></span>
+
+        <input id="email" type="text" placeholder="Your Email">
+        <span class="error" id="emailError"></span>
+
+        <input id="password" type="password" placeholder="Your Password">
+        <span class="error" id="passwordError"></span>
+
+        <button type="submit">Validate</button>
+    </form>
+
+    <script>
+        function valid(event) {
+            event.preventDefault();
+            const name     = document.getElementById('name').value;
+            const email    = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            document.getElementById('nameError').textContent     = '';
+            document.getElementById('emailError').textContent    = '';
+            document.getElementById('passwordError').textContent = '';
+            let isValid = true;
+            if (name === '') {
+                document.getElementById('nameError').textContent = 'Name field is empty!';
+                isValid = false;
+            }
+            const emailFormat = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (email === '') {
+                document.getElementById('emailError').textContent = 'Email field is empty!';
+                isValid = false;
+            } else if (!emailFormat.test(email)) {
+                document.getElementById('emailError').textContent = 'Email format is wrong!';
+                isValid = false;
+            }
+            if (password === '') {
+                document.getElementById('passwordError').textContent = 'Password field is empty!';
+                isValid = false;
+            } else if (password.length < 6) {
+                document.getElementById('passwordError').textContent = 'Password must be at least 6 characters!';
+                isValid = false;
+            }`
+            if (isValid) {
+                alert('Form submitted successfully!');
+            }
+        }
+    </script>
+
+</body>
+</html>

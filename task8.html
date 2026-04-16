@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <button onclick="show('home')">HOME</button>
+<button onclick="show('about')">ABOUT</button>
+<button onclick="show('contact')">CONTACT</button>
+
+<p id="home" style="display:none;">this is my home</p>
+<p id="about" style="display:none;">my name is khan</p>
+<p id="contact" style="display:none;">my number is this 46788</p>
+
+<script>
+  function show(tabName) {
+    document.getElementById('home').style.display = "none";
+    document.getElementById('about').style.display = "none";
+    document.getElementById('contact').style.display = "none";
+    document.getElementById(tabName).style.display = "block";
+  }
+</script>
+
+    </script>
+</body>
+</html>

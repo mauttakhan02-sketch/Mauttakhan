@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    span {
+      margin: 5px;
+    }
+  </style>
+</head>
+<!-- ## 🟢 Q3: Sentence Splitter
+
+* Ask the user to enter a sentence.
+* Split the sentence into words.
+* Render each word inside its own <span>. -->
+<body>
+  <input id="sentence" type="text" placeholder="Enter a sentence">
+  <button onclick="splitWords()">Split</button>
+  <div id="output"></div>
+
+  <script>
+    function splitWords() {
+      let sentence = document.getElementById('sentence').value.trim();
+      let words = sentence.split(' ');
+      let output = document.getElementById('output');
+      output.innerHTML = '';
+      for (let i = 0; i < words.length; i++) {
+        output.innerHTML += `<span>${words[i]}</span>`;
+      }
+    }
+  </script>
+</body>
+</html>
