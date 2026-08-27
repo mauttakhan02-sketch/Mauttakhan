@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body {
+    @apply bg-wedding-bg text-wedding-primary font-sans;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  ::selection { @apply bg-wedding-accent/30 text-wedding-primary; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-wedding-bg-medium; }
+  ::-webkit-scrollbar-thumb { @apply bg-wedding-accent rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-wedding-accent-medium; }
+}
+
+/* ============ Photo-based decorative animations ============ */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(4deg); }
+}
+@keyframes framePulse {
+  0%, 100% { opacity: 0.14; }
+  50% { opacity: 0.22; }
+}
+.animate-float-slow { animation: floatSlow 8s ease-in-out infinite; }
+.animate-frame-pulse { animation: framePulse 10s ease-in-out infinite; }
+
+/* ============ SHARED SCROLL-REVEAL TRANSITION ============ */
+/* One single transition used by every section/card/text block on the page
+   (via the <Reveal> component) so the motion is identical everywhere -
+   a gentle fade + rise into place. Do not add competing one-off
+   transitions elsewhere; add `delay` on <Reveal> instead for stagger. */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@layer components {
+  /* ============ SHARED SECTION TYPOGRAPHY ============
+     One consistent size for every eyebrow label, heading, and
+     subheading/body line across sections (Hero excluded, which keeps its
+     own larger scale). Use these instead of ad-hoc text-size utilities so
+     every section reads at the same scale. */
+  .section-eyebrow {
+    @apply font-sans text-xs sm:text-sm uppercase tracking-[0.3em] text-wedding-accent text-center mb-2;
+  }
+  .section-heading {
+    @apply font-serif text-3xl sm:text-4xl md:text-5xl text-wedding-primary tracking-wider text-center;
+  }
+  .section-subheading {
+    @apply font-sans text-sm sm:text-base text-wedding-primary/50 tracking-widest mt-2 text-center;
+  }
+  .section-body {
+    @apply font-sans text-sm sm:text-base text-wedding-primary/70 leading-relaxed;
+  }
+  
+  /* ============ SECTION BACKGROUND IMAGE (light -> dark) ============
+     Every section except the Hero gets the same treatment: a faint photo
+     plus a gradient overlay that fades from the light cream page tone at
+     the top down to a deeper wedding-primary tone at the bottom, so photos
+     add warmth/depth without ever fighting with the text on top. */
+  .section-bg-image {
+    @apply absolute inset-0 -z-10 bg-center bg-cover bg-no-repeat opacity-[0.14];
+  }
+  
+  .invitation-card {
+    @apply bg-white/80 backdrop-blur-sm rounded-invitation border border-wedding-accent/30 shadow-invitation;
+    padding: 2.5rem 2rem;
+  }
+  .invitation-card-sm {
+    @apply bg-white/70 backdrop-blur-sm rounded-invitation-sm border border-wedding-accent/20 shadow-invitation;
+    padding: 1.5rem 1.25rem;
+  }
+  /* Gradient "signature" text - used for the script-font names/signoff.
+     Was previously defined under the class `.text-watercolor` but every
+     call site used the (nonexistent) class `text-wedding-watercolor`, so
+     it never actually applied. Renamed the call sites to match instead of
+     the other way round, since `text-watercolor` reads more clearly next
+     to the rest of the `wedding-*` tokens. */
+  .text-watercolor {
+    background: linear-gradient(135deg, #E0568C 0%, #D4A73D 55%, #8E1150 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .arch-decoration {
+    @apply relative;
+  }
+  .arch-decoration::after {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 20px;
+    @apply border-t-2 border-wedding-accent/40 rounded-t-full;
+  }
+  .btn-invitation {
+    @apply relative px-8 py-3.5 bg-wedding-primary text-white font-sans text-sm uppercase tracking-widest 
+           rounded-full transition-all duration-300 hover:bg-wedding-primary-light 
+           focus:outline-none focus:ring-2 focus:ring-wedding-accent/50 focus:ring-offset-2;
+    letter-spacing: 0.15em;
+  }
+  .btn-invitation-secondary {
+    @apply relative px-8 py-3.5 bg-wedding-accent/20 text-wedding-primary font-sans text-sm uppercase tracking-widest 
+           rounded-full border border-wedding-accent/30 transition-all duration-300 
+           hover:bg-wedding-accent/30 focus:outline-none focus:ring-2 focus:ring-wedding-accent/50;
+    letter-spacing: 0.15em;
+  }
+  .input-invitation {
+    @apply w-full px-4 py-3 bg-white/80 border border-wedding-accent/30 rounded-xl 
+           text-wedding-primary placeholder:text-wedding-accent/60 transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-wedding-accent/40 focus:border-wedding-accent;
+  }
+  .label-invitation {
+    @apply block text-wedding-primary/80 font-sans text-sm uppercase tracking-wider mb-1.5;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+  .rtl { direction: rtl; }
+  .rtl .text-left { text-align: right; }
+  .rtl .text-right { text-align: left; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fade-in {
+  animation: fade-in 0.1s ease-out forwards;
+}
+/* ============ SCRATCH CARD ============ */
+.scratch-wrap{ display:flex; justify-content:center; }
+.scratch-card{ position:relative; width:min(92vw,420px); height:230px; border-radius:16px; overflow:hidden; border:1px solid rgba(212,167,61,.4); box-shadow:0 20px 50px -22px rgba(142,17,80,.35); }
+.scratch-base{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+  background:linear-gradient(160deg, #8E1150, #B3195F); padding:1rem; }
+.scratch-base .lbl{ font-size:.7rem; letter-spacing:.3em; text-transform:uppercase; color:#D4A73D; margin-bottom:.6rem; }
+.scratch-base .date-big{ font-family:var(--display); font-size:2.2rem; color:#D4A73D; }
+.scratch-base .date-sub{ font-family:var(--serif); font-style:italic; font-size:1rem; margin-top:.4rem; color:#FFF8F4; opacity:.85; }
+.scratch-canvas{ position:absolute; inset:0; cursor:grab; touch-action:none; }
+.scratch-hint{ position:absolute; bottom:10px; left:0; right:0; text-align:center; font-size:.72rem; letter-spacing:.15em; text-transform:uppercase; color:#FFF8F4; opacity:.85; pointer-events:none; text-shadow:0 1px 3px rgba(0,0,0,.4); }
+.scratch-note{ text-align:center; margin-top:1.1rem; font-size:.82rem; color:#D4A73D; opacity:.8; letter-spacing:.05em;}
